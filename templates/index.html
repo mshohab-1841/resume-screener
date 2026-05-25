@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ResumeIQ — AI Resume Screener</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <span class="brand">Resume<span class="accent">IQ</span></span>
+    <div class="nav-tabs-custom d-flex gap-3">
+      <button class="nav-tab active" data-tab="analyser">Analyser</button>
+      <button class="nav-tab"        data-tab="history">History</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── ANALYSER TAB ────────────────────────────────────────────────────────── -->
+<div id="tab-analyser" class="tab-content active">
+<div class="hero">
+  <div class="hero-badge">Powered by GPT-4o mini</div>
+  <h1>Find Your<br><span class="accent">Perfect Match</span></h1>
+  <p class="hero-sub">Upload a resume, paste a job description —<br>get an AI-powered compatibility score in seconds.</p>
+</div>
+
+<div class="main-grid container-fluid px-4 px-md-5">
+  <!-- LEFT: inputs -->
+  <div class="input-panel">
+    <!-- Resume upload -->
+    <div class="card-panel">
+      <div class="panel-label"><i class="bi bi-file-earmark-person"></i> Resume (PDF)</div>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+        <p class="drop-text">Drag & drop or <span class="link-text">browse</span></p>
+        <p class="drop-hint">PDF only · max 5 MB</p>
+        <input type="file" id="resumeInput" accept=".pdf" hidden/>
+      </div>
+      <div class="file-pill d-none" id="filePill">
+        <i class="bi bi-file-earmark-pdf"></i>
+        <span id="fileName">resume.pdf</span>
+        <button class="pill-remove" id="removeFile"><i class="bi bi-x"></i></button>
+      </div>
+    </div>
+
+    <!-- Job description -->
+    <div class="card-panel mt-3">
+      <div class="panel-label"><i class="bi bi-briefcase"></i> Job Description</div>
+      <textarea id="jobDesc" class="jd-textarea" placeholder="Paste the full job description here…"></textarea>
+      <div class="char-count" id="charCount">0 characters</div>
+    </div>
+
+    <button class="analyse-btn" id="analyseBtn">
+      <span class="btn-text"><i class="bi bi-cpu"></i> Analyse Match</span>
+      <span class="btn-loading d-none"><span class="spinner"></span> Analysing…</span>
+    </button>
+
+    <div class="error-box d-none" id="errorBox"><i class="bi bi-exclamation-triangle"></i> <span id="errorMsg"></span></div>
+  </div>
+
+  <!-- RIGHT: results -->
+  <div class="result-panel" id="resultPanel">
+    <div class="result-empty" id="resultEmpty">
+      <div class="empty-icon"><i class="bi bi-graph-up-arrow"></i></div>
+      <p>Your match report<br>will appear here</p>
+    </div>
+
+    <div class="result-content d-none" id="resultContent">
+      <!-- Score ring -->
+      <div class="score-section">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg"    cx="60" cy="60" r="50"/>
+            <circle class="ring-fill"  cx="60" cy="60" r="50" id="ringFill"/>
+          </svg>
+          <div class="score-inner">
+            <span class="score-num" id="scoreNum">0</span>
+            <span class="score-pct">%</span>
+          </div>
+        </div>
+        <div class="score-label" id="scoreLabel">Match Score</div>
+        <div class="score-badge" id="scoreBadge"></div>
+      </div>
+
+      <!-- Summary -->
+      <div class="result-block">
+        <div class="block-title"><i class="bi bi-chat-square-text"></i> Summary</div>
+        <p class="block-body" id="summaryText"></p>
+      </div>
+
+      <!-- Strengths -->
+      <div class="result-block" id="strengthsBlock">
+        <div class="block-title"><i class="bi bi-check2-circle"></i> Strengths</div>
+        <ul class="tick-list green" id="strengthsList"></ul>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="result-block">
+        <div class="block-title"><i class="bi bi-lightbulb"></i> Suggestions</div>
+        <ul class="tick-list amber" id="suggestionsList"></ul>
+      </div>
+
+      <!-- Keywords -->
+      <div class="result-block">
+        <div class="block-title"><i class="bi bi-tags"></i> Keyword Coverage</div>
+        <div class="kw-section">
+          <div class="kw-group">
+            <div class="kw-group-label found">✓ Found</div>
+            <div class="kw-chips" id="presentKw"></div>
+          </div>
+          <div class="kw-group">
+            <div class="kw-group-label missing">✗ Missing</div>
+            <div class="kw-chips" id="missingKw"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /tab-analyser -->
+
+<!-- ── HISTORY TAB ─────────────────────────────────────────────────────────── -->
+<div id="tab-history" class="tab-content">
+  <div class="container-fluid px-4 px-md-5 py-5">
+    <h2 class="history-title">Past Scans</h2>
+    <div id="historyList" class="history-grid"></div>
+    <div id="historyEmpty" class="history-empty d-none">
+      <i class="bi bi-clock-history"></i>
+      <p>No scans yet — run your first analysis!</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
