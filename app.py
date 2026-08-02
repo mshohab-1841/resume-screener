@@ -19,10 +19,10 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-change-in-prod")
 
 # ── MySQL config ───────────────────────────────────────────────────────────────
 DB_CONFIG = {
-    "host":     os.environ.get("DB_HOST",     "localhost"),
-    "user":     os.environ.get("DB_USER",     "root"),
+    "host":     os.environ.get("DB_HOST",     "mysql-239e8c5c-sharifms669-bfe2.f.aivencloud.com"),
+    "user":     os.environ.get("DB_USER",     "avnadmin"),
     "password": os.environ.get("DB_PASSWORD", ""),
-    "database": os.environ.get("DB_NAME",     "resume_screener"),
+    "database": os.environ.get("DB_NAME",     "defaultdb"),
 }
 
 UPLOAD_FOLDER = "uploads"
