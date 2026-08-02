@@ -25,8 +25,9 @@ DB_CONFIG = {
     "database": os.environ.get("DB_NAME",     "defaultdb"),
 }
 
-UPLOAD_FOLDER = "uploads"
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+UPLOAD_FOLDER = "/tmp"
+if not os.path.exists(UPLOAD_FOLDER):
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
 # ── DB helpers ─────────────────────────────────────────────────────────────────
